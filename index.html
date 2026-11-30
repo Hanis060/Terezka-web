@@ -343,6 +343,33 @@ footer{position:relative;z-index:1;background:var(--wine-2);color:#fbeee8;text-a
 @media(max-width:900px){.mapbox{grid-template-columns:1fr}#map{height:440px}#placeList{max-height:none}}
 @media(max-width:420px){.map-tools .btn{flex:1}}
 
+/* ===== FINÁLE ===== */
+.fin{position:relative;z-index:1;height:560vh;background:#110608}
+.fin-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fbeee8;--g:.38}
+.fin-glow{position:absolute;inset:-25%;background:radial-gradient(circle at 50% 46%,rgba(196,28,48,var(--g)),rgba(80,8,20,calc(var(--g)*.5)) 35%,transparent 62%)}
+.fin-band{position:absolute;left:0;top:0;background:#1b1310;box-shadow:0 40px 80px -20px rgba(0,0,0,.8);will-change:transform,opacity}
+.fin-band::before,.fin-band::after{content:"";position:absolute;left:0;right:0;height:var(--hh,10px);
+  background:repeating-linear-gradient(90deg,#d9cbb2 0 calc(var(--hs,20px)*.55),transparent calc(var(--hs,20px)*.55) var(--hs,20px));opacity:.9}
+.fin-band::before{top:var(--hm,7px)}.fin-band::after{bottom:var(--hm,7px)}
+.fin-edge{position:absolute;left:0;right:0;height:12px;font:600 9px/12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;color:#e0913f;opacity:.9}
+.fin-edge span{position:absolute;white-space:nowrap}
+.fin-stage{position:absolute;inset:0;transform-origin:50% 50%}
+.fin-stage.beat{animation:finbeat 1.8s ease-in-out infinite}
+@keyframes finbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.035)}24%{transform:scale(1)}36%{transform:scale(1.025)}50%{transform:scale(1)}}
+.fin-ph{position:absolute;left:0;top:0;box-shadow:0 18px 34px -14px rgba(0,0,0,.85);will-change:transform;backface-visibility:hidden}
+.fin-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.fin-t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;pointer-events:none;width:min(88vw,760px);z-index:300}
+.fin-t.t1 span{display:block;font:600 .72rem/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#e0913f;margin-bottom:18px}
+.fin-t.t1 h2{font-weight:300;font-size:clamp(2.1rem,6.5vw,4rem);line-height:1.05}
+.fin-t.t1 h2 em{color:#ffb3c1}
+.fin-t.t2{top:auto;bottom:9vh;transform:translateX(-50%);font-family:var(--hand);font-size:clamp(2rem,6vw,2.8rem);color:#ffc9d3;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.fin-t.t3{width:auto}
+.fin-t.t3 b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(2.8rem,12vmin,7rem);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.fin-t.t3 span{display:block;font:600 .72rem/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#e0913f;margin-top:12px}
+.fin-t.t3 i{display:block;font-style:normal;font-family:var(--hand);font-size:clamp(1.4rem,4.5vmin,2.1rem);color:#ffc9d3;margin-top:8px}
+.fin-hint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);font:600 .68rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(251,238,232,.55);z-index:300}
+@media(prefers-reduced-motion:reduce){.fin{height:100vh}.fin-hint{display:none}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -727,6 +754,19 @@ footer{position:relative;z-index:1;background:var(--wine-2);color:#fbeee8;text-a
     <p>Děkuju, že jsi se mnou.</p>
   </div>
 </div>
+
+<!-- ========== FINÁLE: temná komora ========== -->
+<section class="fin" id="konec" aria-label="Závěrečná animace z našich fotek">
+  <div class="fin-stick" id="finStick">
+    <div class="fin-glow"></div>
+    <div class="fin-band" id="finBand"><div class="fin-edge top" id="finTop"></div><div class="fin-edge bot" id="finNums"></div></div>
+    <div class="fin-stage" id="finStage"></div>
+    <div class="fin-t t1"><span>na úplný konec</span><h2>Všechno, co jsme spolu <em>nafotili</em>…</h2></div>
+    <div class="fin-t t2">…a že toho bylo.</div>
+    <div class="fin-t t3"><b id="finDays">0</b><span>dní spolu</span><i>a pořád počítám ♥</i></div>
+    <div class="fin-hint" id="finHint">scrolluj dál ↓</div>
+  </div>
+</section>
 
 <footer>♥ Vytvořeno s láskou ♥<br>By your love ♥</footer>
 
@@ -1143,6 +1183,92 @@ window.addEventListener('pw-ok',async e=>{
   render();
   addEventListener('unlocked',()=>setTimeout(()=>map.invalidateSize(),50));
   new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&map.invalidateSize())).observe($('#map'));
+})();
+
+/* ===== finále: temná komora ===== */
+(()=>{
+  const sec=$('#konec');if(!sec)return;
+  const stick=$('#finStick'),stage=$('#finStage'),band=$('#finBand'),days=$('#finDays'),hint=$('#finHint');
+  const t1=$('.fin-t.t1'),t2=$('.fin-t.t2'),t3=$('.fin-t.t3');
+  const SRC=[...new Set($$('.pol img,.tl-card img').map(i=>i.getAttribute('src')))];
+  const N=SRC.length;
+  const els=SRC.map(src=>{const d=document.createElement('div');d.className='fin-ph';d.innerHTML='<img src="'+src+'" alt="" decoding="async">';stage.appendChild(d);return d});
+  let seed=11;const rnd=()=>(seed=seed*16807%2147483647,(seed-1)/2147483646);
+  const R=els.map(()=>({px:rnd(),py:rnd(),pr:rnd(),hr:rnd(),st:rnd()}));
+  const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const out=t=>1-Math.pow(1-t,3);
+  const C0=[14,10,9],C1=[255,253,248];
+  const mix=t=>'rgb('+C0.map((c,k)=>Math.round(lerp(c,C1[k],t))).join(',')+')';
+  const TOTAL=Math.floor((Date.now()-new Date(2026,5,5))/86400000);
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let L=null;
+
+  function layout(){
+    const vw=stick.clientWidth,vh=stick.clientHeight,vmin=Math.min(vw,vh),small=vw<640;
+    const W=cl(vmin*(small?.3:.24),92,210),H=W*1.25,gap=W*.16,pitch=W+gap,pad=W*.55;
+    const bandH=H+W*.62,bandW=pad*2+N*pitch-gap;
+    /* srdce – body rozmístěné rovnoměrně po obvodu */
+    const S=[];let tot=0,pr=null;
+    for(let k=0;k<=1600;k++){const t=k/1600*Math.PI*2,x=Math.pow(Math.sin(t),3),y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16;
+      if(pr)tot+=Math.hypot(x-pr[0],y-pr[1]);S.push([x,y,tot]);pr=[x,y]}
+    const hR=vmin*(small?.42:.37),hs=cl(vmin*(small?.115:.1),38,92);
+    let j=0;const heart=els.map((_,i)=>{const tg=tot*i/N;while(j<S.length-1&&S[j][2]<tg)j++;return{x:vw/2+S[j][0]*hR,y:vh/2+(S[j][1]-.13)*hR}});
+    els.forEach(e=>{e.style.width=W+'px';e.style.height=H+'px';e.style.padding=(W*.055)+'px'});
+    band.style.width=bandW+'px';band.style.height=bandH+'px';
+    band.style.setProperty('--hs',(W*.2)+'px');band.style.setProperty('--hh',(W*.075)+'px');band.style.setProperty('--hm',(W*.07)+'px');
+    const eEdge=W*.07+W*.075+4;
+    $('#finTop').style.top=eEdge+'px';$('#finNums').style.bottom=eEdge+'px';
+    $('#finTop').innerHTML=els.map((_,i)=>i%3?'':'<span style="left:'+(pad+i*pitch)+'px">JEN MY DVA · 400 · 05.06.26</span>').join('');
+    $('#finNums').innerHTML=els.map((_,i)=>'<span style="left:'+(pad+i*pitch+W*.3)+'px">'+(i+1)+'  ▸  '+(i+1)+'A</span>').join('');
+    L={vw,vh,W,H,pitch,pad,bandH,bandW,heart,hs};
+  }
+
+  function draw(p){
+    if(!L)return;
+    const {vw,vh,W,H,pitch,pad,bandH,bandW,heart,hs}=L,cx=vw/2,cy=vh/2,deg=-5,ang=deg*Math.PI/180,ca=Math.cos(ang),sa=Math.sin(ang);
+    const sp=ease(cl((p-.03)/.45));
+    const stripX=lerp(vw*.62,-(bandW-vw*.42),sp);
+    band.style.transformOrigin=(cx-stripX)+'px 50%';
+    band.style.transform='translate3d('+stripX+'px,'+(cy-bandH/2)+'px,0) rotate('+deg+'deg)';
+    band.style.opacity=1-cl((p-.5)/.12);
+    let bAll=0;
+    els.forEach((e,i)=>{
+      const r=R[i],dx=stripX+pad+i*pitch+W/2-cx;
+      const sx=cx+dx*ca,sy=cy+dx*sa;
+      const a=ease(cl((p-.46-r.st*.09)/.15));
+      const b=ease(cl((p-.69-(i/N)*.11)/.15));bAll+=b;
+      const px=cx+(r.px-.5)*Math.min(vw*.8,1050),py=cy+(r.py-.5)*vh*.58,prot=(r.pr-.5)*46;
+      const hsc=hs/W,hrot=(r.hr-.5)*16;
+      const x=lerp(lerp(sx,px,a),heart[i].x,b),y=lerp(lerp(sy,py,a),heart[i].y,b);
+      const rot=lerp(lerp(deg,prot,a),hrot,b);
+      const sc=lerp(1,hsc,b)*(1+Math.sin(a*Math.PI)*.14+Math.sin(b*Math.PI)*.08);
+      e.style.transform='translate3d('+(x-W/2)+'px,'+(y-H/2)+'px,0) rotate('+rot+'deg) scale('+sc+')';
+      const dev=out(cl((p-.47-r.st*.09)/.22));
+      e.style.filter=dev>=1?'none':'grayscale('+((1-dev)*.9).toFixed(3)+') sepia('+((1-dev)*.4).toFixed(3)+') brightness('+(.62+.38*dev).toFixed(3)+') contrast('+(1.15-.15*dev).toFixed(3)+')';
+      e.style.background=mix(a);
+      e.style.zIndex=b>0?200+i:(a>0?100+Math.round(r.st*50):i);
+    });
+    bAll/=N;
+    stick.style.setProperty('--g',lerp(.38,.2,bAll).toFixed(3));
+    t1.style.opacity=(cl(p/.025)*(1-cl((p-.1)/.06))).toFixed(3);
+    t1.style.transform='translate(-50%,calc(-50% - '+(cl((p-.08)/.1)*40)+'px))';
+    t2.style.opacity=(cl((p-.57)/.04)*(1-cl((p-.67)/.04))).toFixed(3);
+    const o3=cl((p-.85)/.06);t3.style.opacity=o3.toFixed(3);
+    t3.style.transform='translate(-50%,-50%) scale('+(0.92+.08*out(o3))+')';
+    days.textContent=Math.round(TOTAL*out(cl((p-.85)/.11)));
+    hint.style.opacity=(1-cl(p/.04)).toFixed(3);
+    stage.classList.toggle('beat',p>.975);
+  }
+
+  let ticking=false,active=false;
+  const prog=()=>{if(RM)return 1;const r=sec.getBoundingClientRect();return cl(-r.top/(r.height-stick.clientHeight))};
+  const tick=()=>{ticking=false;draw(prog())};
+  const req=()=>{if(active&&!ticking){ticking=true;requestAnimationFrame(tick)}};
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',()=>{layout();draw(prog())});
+  new IntersectionObserver(es=>es.forEach(e=>{active=e.isIntersecting;if(active){if(!L)layout();draw(prog())}}),{rootMargin:'200px 0px'}).observe(sec);
+  window.finDraw=p=>{if(!L)layout();draw(p)};
 })();
 
 /* ===== lightbox ===== */
