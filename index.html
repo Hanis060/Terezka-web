@@ -1221,7 +1221,7 @@ window.addEventListener('pw-ok',async e=>{
     $('#finTop').style.top=eEdge+'px';$('#finNums').style.bottom=eEdge+'px';
     $('#finTop').innerHTML=els.map((_,i)=>i%3?'':'<span style="left:'+(pad+i*pitch)+'px">JEN MY DVA · 400 · 05.06.26</span>').join('');
     $('#finNums').innerHTML=els.map((_,i)=>'<span style="left:'+(pad+i*pitch+W*.3)+'px">'+(i+1)+'  ▸  '+(i+1)+'A</span>').join('');
-    t3.style.top=(vh/2+hR*.2)+'px';
+    t3.style.top=(vh/2+hR*(small?.06:.1))+'px';
     L={vw,vh,W,H,pitch,pad,bandH,bandW,heart,hs};
   }
 
