@@ -363,8 +363,8 @@ footer{position:relative;z-index:1;background:var(--wine-2);color:#fbeee8;text-a
 .fin-t.t1 h2{font-weight:300;font-size:clamp(2.1rem,6.5vw,4rem);line-height:1.05}
 .fin-t.t1 h2 em{color:#ffb3c1}
 .fin-t.t2{top:auto;bottom:9vh;transform:translateX(-50%);font-family:var(--hand);font-size:clamp(2rem,6vw,2.8rem);color:#ffc9d3;text-shadow:0 4px 20px rgba(0,0,0,.6)}
-.fin-t.t3{width:auto;top:47%}
-.fin-t.t3 b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(2.8rem,12vmin,7rem);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.fin-t.t3{width:auto}
+.fin-t.t3 b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,11vmin,7rem);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .fin-t.t3 span{display:block;font:600 .72rem/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#e0913f;margin-top:12px}
 .fin-t.t3 i{display:block;font-style:normal;font-family:var(--hand);font-size:clamp(1.15rem,3.4vmin,1.7rem);color:#ffc9d3;margin-top:6px;white-space:nowrap}
 .fin-hint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);font:600 .68rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(251,238,232,.55);z-index:300}
@@ -1221,6 +1221,7 @@ window.addEventListener('pw-ok',async e=>{
     $('#finTop').style.top=eEdge+'px';$('#finNums').style.bottom=eEdge+'px';
     $('#finTop').innerHTML=els.map((_,i)=>i%3?'':'<span style="left:'+(pad+i*pitch)+'px">JEN MY DVA · 400 · 05.06.26</span>').join('');
     $('#finNums').innerHTML=els.map((_,i)=>'<span style="left:'+(pad+i*pitch+W*.3)+'px">'+(i+1)+'  ▸  '+(i+1)+'A</span>').join('');
+    t3.style.top=(vh/2+hR*.2)+'px';
     L={vw,vh,W,H,pitch,pad,bandH,bandW,heart,hs};
   }
 
