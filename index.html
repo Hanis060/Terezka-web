@@ -425,6 +425,41 @@ footer{position:relative;z-index:1;background:var(--wine-2);color:#fbeee8;text-a
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--wine);font-weight:600;font-size:.9rem;box-shadow:0 12px 28px -12px rgba(60,20,30,.45)}
 body.locked .install{display:none}
 
+/* ===== MOJE CHYBY ===== */
+.mist{display:grid;grid-template-columns:.85fr 1.4fr;gap:28px;align-items:start}
+.mist .card h4{font-family:var(--serif);font-weight:400;font-size:1.45rem;text-transform:none;letter-spacing:0;color:var(--ink)}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;padding:0 4px}
+.board-head b{font-family:var(--serif);font-weight:400;font-size:1.45rem}
+.board-head span{font-size:.88rem;color:var(--muted)}
+.board{min-height:440px;padding:26px 22px;border-radius:6px;border:14px solid #6e4524;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.18),inset 0 10px 30px rgba(60,30,5,.35),0 24px 48px -22px rgba(60,20,30,.55);
+  background-color:#c49b6c;
+  background-image:radial-gradient(rgba(90,55,20,.32) 1px,transparent 1.6px),radial-gradient(rgba(255,240,210,.22) 1px,transparent 1.6px),radial-gradient(rgba(70,40,10,.18) 2px,transparent 2.6px);
+  background-size:7px 7px,11px 11px,23px 23px;background-position:0 0,3px 5px,9px 2px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:24px 20px;align-content:start}
+.board .empty{grid-column:1/-1;text-align:center;color:#fff8ec;text-shadow:0 1px 2px rgba(0,0,0,.35);padding:40px 10px}
+.mis{position:relative;background:#fffdf3;padding:24px 16px 14px;box-shadow:0 12px 20px -10px rgba(40,20,5,.7),0 1px 2px rgba(0,0,0,.15);transform:rotate(var(--r,-1.5deg));transition:transform .3s}
+.mis:nth-child(3n+2){--r:1.8deg;background:#fff4c4}.mis:nth-child(3n){--r:-.6deg;background:#fde3e3}
+.mis:hover{transform:rotate(0) scale(1.03);z-index:2}
+.mis::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff8a8a,#c8102e 55%,#7a0618);box-shadow:0 4px 5px rgba(0,0,0,.45)}
+.mis .meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted)}
+.mis .meta .sev{font-size:1.3rem}
+.mis b{display:block;font-family:var(--hand);font-size:1.5rem;line-height:1.1;font-weight:700;margin:6px 0 4px;color:var(--ink);overflow-wrap:anywhere}
+.mis p{font-size:.9rem;color:var(--ink-2);overflow-wrap:anywhere}
+.mis .acts{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:6px}
+.mis .forgive{border:1.5px solid var(--wine);background:#fff;color:var(--wine);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:600;transition:.2s}
+.mis .forgive:hover{background:var(--wine);color:#fff}
+.mis .undo{border:0;background:none;color:var(--muted);font-size:.78rem;text-decoration:underline;padding:4px 0}
+.mis .del{border:0;background:transparent;color:var(--muted);width:28px;height:28px;border-radius:50%;font-size:1.05rem}
+.mis .del:hover{background:rgba(0,0,0,.07);color:var(--wine)}
+.mis .stamp{position:absolute;right:8px;top:38%;transform:rotate(-14deg);border:3px solid rgba(47,122,75,.85);color:rgba(47,122,75,.9);
+  font:800 .95rem/1 var(--sans);letter-spacing:.14em;padding:6px 10px;border-radius:6px;text-transform:uppercase;pointer-events:none;
+  mix-blend-mode:multiply;animation:stampIn .5s cubic-bezier(.3,1.6,.5,1)}
+.mis.done{filter:saturate(.85)}
+@keyframes stampIn{from{transform:rotate(-14deg) scale(2.2);opacity:0}}
+@media(max-width:900px){.mist{grid-template-columns:1fr}.board{border-width:10px;padding:22px 14px}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -477,7 +512,7 @@ body.locked .install{display:none}
 
 <nav class="nav" id="nav">
   <a href="#top" class="logo">♥ my dva</a>
-  <a href="#spolu">Spolu</a><a href="#pribeh">Příběh</a><a href="#osa">Osa</a><a href="#kalendar">Kalendář</a><a href="#plany">Plány</a><a href="#mapa">Mapa</a><a href="#galerie">Galerie</a><a href="#vzkaz">Vzkaz</a><a href="#kapsle">Kapsle</a><a href="#konec">Finále ♥</a><a href="#date" class="cta">Domluvit date</a>
+  <a href="#spolu">Spolu</a><a href="#pribeh">Příběh</a><a href="#osa">Osa</a><a href="#kalendar">Kalendář</a><a href="#plany">Plány</a><a href="#mapa">Mapa</a><a href="#galerie">Galerie</a><a href="#vzkaz">Vzkaz</a><a href="#kapsle">Kapsle</a><a href="#chyby">Chyby</a><a href="#konec">Finále ♥</a><a href="#date" class="cta">Domluvit date</a>
 </nav>
 
 <!-- ========== ÚVOD ========== -->
@@ -798,6 +833,37 @@ body.locked .install{display:none}
   </div>
 </section>
 
+<!-- ========== 11 MOJE CHYBY ========== -->
+<section class="sec" id="chyby" style="padding-top:0">
+  <div class="wrap">
+    <header class="sh rv">
+      <span class="no">11</span>
+      <div class="kick">přiznávám se</div>
+      <h2>Moje <em>chyby</em></h2>
+      <p>Co jsem kdy pokazil. Všechno se připíchne na nástěnku a ty můžeš rozhodnout, jestli mi odpustíš.</p>
+    </header>
+    <div class="mist">
+      <form class="card f rv" id="misForm" autocomplete="off">
+        <h4>✍️ Přiznat chybu</h4>
+        <label>Co jsem udělal<input name="title" required maxlength="80" placeholder="Třeba: zapomněl jsem odepsat"></label>
+        <div class="row2">
+          <label>Kdy<input type="date" name="date" required></label>
+          <label>Jak moc
+            <select name="sev"><option value="🙈">🙈 drobnost</option><option value="😔" selected>😔 mrzí mě to</option><option value="💔">💔 fakt jsem to pokazil</option></select>
+          </label>
+        </div>
+        <label>Omluva / jak to napravím<textarea name="fix" rows="3" maxlength="400" placeholder="Promiň, příště…"></textarea></label>
+        <button class="btn">Připíchnout na nástěnku 📌</button>
+      </form>
+      <div class="board-wrap rv">
+        <div class="board-head"><b>📌 Nástěnka</b><span id="misStat"></span></div>
+        <div class="board" id="misBoard"></div>
+      </div>
+    </div>
+    <p class="local-note sync-note">Ukládá se jen v tomhle prohlížeči.</p>
+  </div>
+</section>
+
 <!-- ========== DOPIS ========== -->
 <section class="sec" style="padding-top:0">
   <div class="wrap rv">
@@ -916,7 +982,7 @@ try{DB=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
 if(!DB||!Array.isArray(DB.events))DB=JSON.parse(JSON.stringify(SEED));
 DB.gb=DB.gb||[];
 if(!Array.isArray(DB.places))DB.places=JSON.parse(JSON.stringify(SEED.places));
-DB.photos=DB.photos||[];DB.caps=DB.caps||[];
+DB.photos=DB.photos||[];DB.caps=DB.caps||[];DB.chyby=DB.chyby||[];
 try{const old=JSON.parse(localStorage.getItem('gbSent')||'[]');if(old.length&&!DB.gb.length)DB.gb=old.map((m,i)=>({id:'g'+i,...m}));}catch(e){}
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(DB));return true}catch(e){toast('Prohlížeč nedovolil uložit ☹');return false}}
 /* sdílené ukládání (Firebase) – když není nastavené, ukládá se jen v prohlížeči */
@@ -1142,15 +1208,15 @@ window.addEventListener('pw-ok',async e=>{
       let synced=false;try{synced=localStorage.getItem(FLAG)==='1'}catch(_){}
       if(first&&!synced){
         first=false;
-        const up={};['events','plans','gb','places','photos','caps'].forEach(k=>DB[k].forEach(it=>{if(!(v[k]&&v[k][it.id]))up[k+'/'+it.id]=clean(it)}));
+        const up={};['events','plans','gb','places','photos','caps','chyby'].forEach(k=>DB[k].forEach(it=>{if(!(v[k]&&v[k][it.id]))up[k+'/'+it.id]=clean(it)}));
         if(Object.keys(up).length){update(ref(db,base),up).then(()=>{try{localStorage.setItem(FLAG,'1')}catch(_){}});return}
       }
       first=false;try{localStorage.setItem(FLAG,'1')}catch(_){}
       if(!(v.seeded&&v.seeded.places)){const up={'seeded/places':true};if(!v.places)DB.places.forEach(it=>{up['places/'+it.id]=clean(it)});update(ref(db,base),up);return}
       const arr=k=>Object.entries(v[k]||{}).map(([id,o])=>({...o,id}));
-      DB.events=arr('events');DB.plans=arr('plans');DB.gb=arr('gb');DB.places=arr('places');DB.photos=arr('photos');DB.caps=arr('caps');save();
+      DB.events=arr('events');DB.plans=arr('plans');DB.gb=arr('gb');DB.places=arr('places');DB.photos=arr('photos');DB.caps=arr('caps');DB.chyby=arr('chyby');save();
       Sync.on=true;setSyncNote('☁︎ Synchronizováno – vidíte to oba ♥');
-      window.renderCal&&renderCal();window.renderPlans&&renderPlans();window.renderGb&&renderGb();window.renderMap&&renderMap();window.renderPhotos&&renderPhotos();window.renderCaps&&renderCaps();
+      window.renderCal&&renderCal();window.renderPlans&&renderPlans();window.renderGb&&renderGb();window.renderMap&&renderMap();window.renderPhotos&&renderPhotos();window.renderCaps&&renderCaps();window.renderChyby&&renderChyby();
     },err=>{console.warn(err);Sync.on=false;setSyncNote('Nepodařilo se připojit – ukládá se jen tady.')});
   }catch(err){console.warn(err);setSyncNote('Nepodařilo se připojit – ukládá se jen tady.')}
 });
@@ -1477,6 +1543,43 @@ window.addEventListener('pw-ok',async e=>{
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
   b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true};
   addEventListener('appinstalled',()=>{b.hidden=true;toast('Přidáno na plochu ♥')});
+})();
+
+/* ===== moje chyby + nástěnka ===== */
+(()=>{
+  const f=$('#misForm'),board=$('#misBoard'),stat=$('#misStat');
+  const DS=new Intl.DateTimeFormat('cs-CZ',{day:'numeric',month:'long',year:'numeric'});
+  f.elements.date.value=todayISO();f.elements.date.max=todayISO();
+  function render(){
+    const all=DB.chyby.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.t||0)-(a.t||0));
+    const done=all.filter(m=>m.forgiven).length;
+    stat.textContent=all.length?all.length+' '+plural(all.length,'chyba','chyby','chyb')+' · '+done+' '+plural(done,'odpuštěná','odpuštěné','odpuštěných'):'';
+    board.innerHTML=all.length?all.map(m=>'<div class="mis'+(m.forgiven?' done':'')+'" data-id="'+m.id+'">'+
+      '<div class="meta"><span class="sev">'+esc(m.sev||'😔')+'</span><span>'+(m.date?DS.format(pISO(m.date)):'')+'</span></div>'+
+      '<b>'+esc(m.title)+'</b>'+(m.fix?'<p>'+esc(m.fix)+'</p>':'')+
+      (m.forgiven?'<span class="stamp">Odpuštěno</span>':'')+
+      '<div class="acts">'+(m.forgiven?'<button type="button" class="undo">zrušit odpuštění</button>':'<button type="button" class="forgive">Odpouštím ♥</button>')+
+      '<button type="button" class="del" aria-label="Smazat">×</button></div></div>').join('')
+      :'<p class="empty">Zatím čistý štít ✨<br>Tady se objeví všechno, co přiznáš.</p>';
+  }
+  f.addEventListener('submit',e=>{
+    e.preventDefault();const el=f.elements;
+    const m={id:uid('x'),title:el.title.value.trim(),date:el.date.value,sev:el.sev.value,fix:el.fix.value.trim(),forgiven:false,t:Date.now()};
+    if(!m.title)return;
+    DB.chyby.push(m);Sync.put('chyby',m);f.reset();el.date.value=todayISO();el.sev.value='😔';render();
+    toast('Připíchnuto na nástěnku 📌');
+    if(innerWidth<900)board.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  board.addEventListener('click',e=>{
+    const card=e.target.closest('.mis');if(!card)return;const m=DB.chyby.find(x=>x.id===card.dataset.id);if(!m)return;
+    if(e.target.closest('.del')){if(!confirm('Smazat „'+m.title+'" z nástěnky?'))return;DB.chyby=DB.chyby.filter(x=>x!==m);Sync.del('chyby',m.id);render();return}
+    if(e.target.closest('.forgive')){
+      m.forgiven=true;m.forgivenAt=Date.now();Sync.put('chyby',m);render();
+      const r=card.getBoundingClientRect();window.burst&&burst(r.left+r.width/2,r.top+r.height/2,60);toast('Odpuštěno ♥');return;
+    }
+    if(e.target.closest('.undo')){m.forgiven=false;m.forgivenAt=null;Sync.put('chyby',m);render()}
+  });
+  window.renderChyby=render;render();
 })();
 
 /* ===== lightbox ===== */
