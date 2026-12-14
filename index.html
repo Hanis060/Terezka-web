@@ -460,6 +460,28 @@ body.locked .install{display:none}
 @keyframes stampIn{from{transform:rotate(-8deg) scale(2.2);opacity:0}}
 @media(max-width:900px){.mist{grid-template-columns:1fr}.board{border-width:10px;padding:22px 14px}}
 
+/* ===== STATISTIKY ===== */
+.stat-link{display:inline-block;margin-top:16px;color:#fbeee8;opacity:.55;font:500 .82rem/1 var(--sans);text-decoration:none;letter-spacing:.06em}
+.stat-link:hover{opacity:1}
+.modal .mc.stat-mc{max-width:660px}
+.stat-tot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 30px}
+.stat-tot div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 6px}
+.stat-tot em{display:block;font-style:normal;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+.stat-tot b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1;color:var(--wine)}
+.stat-tot small{display:block;font-size:.74rem;line-height:1.35;color:var(--muted)}
+.stat-chart{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:190px;align-items:end}
+.sc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;min-width:0}
+.sb{position:relative;width:100%;max-width:28px;min-height:3px;background:var(--blush);border-radius:6px 6px 2px 2px;display:flex;align-items:flex-end}
+.sb i{display:block;width:100%;background:var(--wine);border-radius:inherit}
+.sb span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:.68rem;font-weight:600;color:var(--ink-2)}
+.sc small{font-size:.62rem;color:var(--muted);white-space:nowrap}
+.sc.today small{color:var(--wine);font-weight:700}
+.stat-legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:16px 0 10px}
+.stat-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.stat-me{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.88rem;color:var(--ink-2);cursor:pointer}
+.modal .stat-note{font-family:var(--sans);font-size:.76rem;color:var(--muted);margin-top:10px}
+@media(max-width:480px){.sc:nth-child(even) small{visibility:hidden}.stat-tot b{font-size:1.6rem}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -928,7 +950,19 @@ body.locked .install{display:none}
 </div>
 <button class="install" id="installBtn" type="button" hidden>📲 Přidat na plochu</button>
 
-<footer>♥ Vytvořeno s láskou ♥<br>By your love ♥</footer>
+<div class="modal" id="statModal">
+  <div class="mc stat-mc">
+    <button class="close" aria-label="Zavřít">×</button>
+    <h3>Návštěvnost</h3>
+    <div class="stat-tot" id="statTot"></div>
+    <div class="stat-chart" id="statChart"></div>
+    <div class="stat-legend"><span><i style="background:var(--blush)"></i>otevření webu</span><span><i style="background:var(--wine)"></i>různá zařízení</span></div>
+    <label class="stat-me"><input type="checkbox" id="statNo"> Nepočítat návštěvy z tohohle zařízení</label>
+    <p class="stat-note">Počítá se jen, kolikrát se web otevřel a z kolika zařízení. Žádná jména, polohy ani IP adresy.</p>
+  </div>
+</div>
+
+<footer>♥ Vytvořeno s láskou ♥<br>By your love ♥<br><a href="#statistiky" class="stat-link" id="statLink">📊 statistiky</a></footer>
 
 <div class="lb" id="lb">
   <button class="x" aria-label="Zavřít">×</button>
@@ -995,6 +1029,11 @@ const FB_CONFIG={
   messagingSenderId:"675162289580",
   appId:"1:675162289580:web:091331a9600b3db10a7609"
 };
+/* Firebase se načte jen jednou a sdílí ho synchronizace i počítadlo návštěv */
+window.FB=(()=>{let pr;const V='10.12.2';return()=>pr||(pr=Promise.all([
+  import('https://www.gstatic.com/firebasejs/'+V+'/firebase-app.js'),
+  import('https://www.gstatic.com/firebasejs/'+V+'/firebase-database.js')
+]).then(([a,d])=>({...d,db:d.getDatabase(a.initializeApp(FB_CONFIG))})))})();
 const clean=it=>{const o={};for(const [k,v] of Object.entries(it))if(k!=='id'&&v!==null&&v!==undefined)o[k]=v;return o};
 const Sync={on:false,
   put(kind,item){save();if(this.on)this.set(this.ref(kind+'/'+item.id),clean(item)).catch(()=>toast('Nepodařilo se uložit online ☹'))},
@@ -1193,12 +1232,9 @@ window.addEventListener('pw-ok',async e=>{
   if(!FB_CONFIG){setSyncNote('Ukládá se jen v tomhle prohlížeči.');return}
   setSyncNote('Připojuju se…');
   try{
-    const V='10.12.2';
-    const [{initializeApp},{getDatabase,ref,onValue,set,remove,update,get}]=await Promise.all([
-      import('https://www.gstatic.com/firebasejs/'+V+'/firebase-app.js'),
-      import('https://www.gstatic.com/firebasejs/'+V+'/firebase-database.js')]);
+    const F=await window.FB(),{ref,onValue,set,remove,update,get}=F,db=F.db;
     const space=await window.sha256('jmd-space:'+e.detail);
-    const db=getDatabase(initializeApp(FB_CONFIG)),base='spaces/'+space,FLAG='jmd-synced-'+space.slice(0,8);
+    const base='spaces/'+space,FLAG='jmd-synced-'+space.slice(0,8);
     Object.assign(Sync,{ref:p=>ref(db,base+'/'+p),set,remove});
     const imgSpace=await window.sha256('jmd-img:'+e.detail);
     Sync.img={ref:id=>ref(db,'spaces/'+imgSpace+'/'+id),get,set,remove};
@@ -1580,6 +1616,51 @@ window.addEventListener('pw-ok',async e=>{
     if(e.target.closest('.undo')){m.forgiven=false;m.forgivenAt=null;Sync.put('chyby',m);render()}
   });
   window.renderChyby=render;render();
+})();
+
+/* ===== počítadlo návštěv ===== */
+(()=>{
+  const SID='ef805c79fe8c4a8ff1d7e49aaf34b7494f48116d3e37287f087fd8a8ef5aedf4',m=$('#statModal'),no=$('#statNo');
+  const day=todayISO(),mobile=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  let did='anon';
+  try{did=localStorage.getItem('jmd-did')||'';if(!did){did=Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem('jmd-did',did)}}catch(_){}
+  const skip=()=>{try{return localStorage.getItem('jmd-nocount')==='1'}catch(_){return false}};
+  async function bump(fn){
+    if(skip()||!FB_CONFIG)return;
+    try{const F=await window.FB(),up={};for(const [k,v] of Object.entries(fn(F)))up['days/'+day+'/'+k]=v;await F.update(F.ref(F.db,'spaces/'+SID),up)}
+    catch(e){console.warn('statistiky',e)}
+  }
+  bump(F=>({views:F.increment(1),['dev/'+did]:true,...(mobile?{mob:F.increment(1)}:{})}));
+  addEventListener('pw-ok',()=>bump(F=>({unlocks:F.increment(1),['udev/'+did]:true})));
+
+  const keys=o=>Object.keys(o||{});
+  async function open(){
+    m.classList.add('open');no.checked=skip();
+    $('#statTot').innerHTML='<div style="grid-column:1/-1"><small>Načítám…</small></div>';$('#statChart').innerHTML='';
+    let d={};
+    try{const F=await window.FB();d=(await F.get(F.ref(F.db,'spaces/'+SID+'/days'))).val()||{}}
+    catch(e){$('#statTot').innerHTML='<div style="grid-column:1/-1"><small>Statistiku se nepodařilo načíst.</small></div>';return}
+    const sum=(list,f)=>list.reduce((a,x)=>a+(f(x)||0),0);
+    const uni=list=>new Set(list.flatMap(x=>keys(x.dev))).size;
+    const last=[];for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);last.push({k:iso(x),x,...(d[iso(x)]||{})})}
+    const t=last[13],w=last.slice(7),all=Object.values(d);
+    const cell=(lbl,v)=>'<div><em>'+lbl+'</em><b>'+(v.views||0)+'×</b><small>'+v.uniq+' '+plural(v.uniq,'zařízení','zařízení','zařízení')+'<br>heslo '+(v.unlocks||0)+'×</small></div>';
+    $('#statTot').innerHTML=
+      cell('Dnes',{views:t.views,uniq:keys(t.dev).length,unlocks:t.unlocks})+
+      cell('7 dní',{views:sum(w,x=>x.views),uniq:uni(w),unlocks:sum(w,x=>x.unlocks)})+
+      cell('Celkem',{views:sum(all,x=>x.views),uniq:uni(all),unlocks:sum(all,x=>x.unlocks)});
+    const max=Math.max(1,...last.map(x=>x.views||0));
+    $('#statChart').innerHTML=last.map((x,i)=>{
+      const v=x.views||0,u=keys(x.dev).length,r=v/max;
+      return '<div class="sc'+(i===13?' today':'')+'" title="'+x.x.toLocaleDateString('cs-CZ')+': '+v+'× otevřeno, '+u+' zařízení, heslo '+(x.unlocks||0)+'×">'+
+        '<div class="sb" style="height:calc('+r.toFixed(3)+' * (100% - 24px))"><i style="height:'+(v?Math.min(100,u/v*100):0)+'%"></i>'+(v?'<span>'+v+'</span>':'')+'</div>'+
+        '<small>'+x.x.getDate()+'.'+(x.x.getMonth()+1)+'.</small></div>';
+    }).join('');
+  }
+  $('#statLink').addEventListener('click',e=>{e.preventDefault();open()});
+  no.addEventListener('change',()=>{try{localStorage.setItem('jmd-nocount',no.checked?'1':'0')}catch(_){};toast(no.checked?'Tohle zařízení se už nepočítá':'Tohle zařízení se zase počítá')});
+  m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('close'))m.classList.remove('open')});
+  addEventListener('unlocked',()=>{if(location.hash==='#statistiky')open()});
 })();
 
 /* ===== lightbox ===== */
